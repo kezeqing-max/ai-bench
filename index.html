@@ -736,7 +736,7 @@ render();
 (function(){
   function $(id){ return document.getElementById(id); }
   var KEY = "ai_bench_v3";
-  var CODES = ["AI2046","QZ2046AI","NEIMU2026"];
+  var CODES = ["KJ2026AI"];  // 唯一邀请码，私发
   var mem = false;
 
   function norm(s){ return String(s||"").toUpperCase().replace(/[\s\-_\u3000]/g,""); }
@@ -810,10 +810,12 @@ render();
 
 <div class="gate hide" id="gate">
   <div class="gate-box">
-    <h2>输入激活码</h2>
-    <p>内部工具，输入激活码后查看。激活一次，本机记住。</p>
+    <h2>需要邀请码</h2>
+    <p>本页每天更新 AI 赛道对标账号与选题，仅对关注者开放。<br>
+       关注抖音 <b style="color:#5eead4">@KJ无限</b>，私信「邀请码」即可领取。<br>
+       激活一次，本机永久记住，下次直接进。</p>
     <div class="gate-row">
-      <input id="gateInput" placeholder="请输入激活码" autocomplete="off" spellcheck="false">
+      <input id="gateInput" placeholder="请输入邀请码" autocomplete="off" spellcheck="false">
       <button id="gateBtn">进入</button>
     </div>
     <div class="gate-err" id="gateErr"></div>
