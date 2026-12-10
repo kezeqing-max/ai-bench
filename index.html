@@ -167,6 +167,13 @@
 
   .gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(6,8,12,.93)}
   .gate.hide{display:none}
+  .stat.jump{cursor:pointer;transition:border-color .18s,transform .18s,background .18s}
+  .stat.jump:hover{border-color:rgba(94,234,212,.5);transform:translateY(-2px);background:rgba(94,234,212,.05)}
+  .stat.jump:focus-visible{outline:2px solid rgba(94,234,212,.6);outline-offset:2px}
+  .stat.jump::after{content:"点卡片看详情 ↵";position:absolute;right:12px;bottom:9px;font-size:10px;color:#4d5766;opacity:0;transition:opacity .18s}
+  .stat.jump:hover::after{opacity:1}
+  section.flash .sec-head h2{color:#5eead4}
+  section.flash .sec-head::after{content:"";display:block;height:2px;background:linear-gradient(90deg,#5eead4,transparent);margin-top:8px;animation:fl 1.2s ease-out}
   /* 选题区软墙 */
   .lockwrap{position:relative}
   .lockwrap.locked .tgrid{filter:blur(7px);pointer-events:none;user-select:none;opacity:.55}
@@ -247,20 +254,20 @@
 <div class="wrap">
 
   <div class="stats">
-    <div class="stat"><div class="k">当前展示账号</div><div class="v" id="sAcc">20<small>个</small></div></div>
-    <div class="stat"><div class="k">窗口内新发布</div><div class="v" id="sWork">0<small>条</small></div></div>
-    <div class="stat"><div class="k">窗口内热点</div><div class="v" id="sHot">0<small>条</small></div></div>
-    <div class="stat"><div class="k">选题推荐</div><div class="v" id="sTopic">10<small>条</small></div></div>
+    <div class="stat jump" data-go="secAcc" role="button" tabindex="0"><div class="k">当前展示账号</div><div class="v" id="sAcc">20<small>个</small></div></div>
+    <div class="stat jump" data-go="secWork" role="button" tabindex="0"><div class="k">窗口内新发布</div><div class="v" id="sWork">0<small>条</small></div></div>
+    <div class="stat jump" data-go="secHot" role="button" tabindex="0"><div class="k">窗口内热点</div><div class="v" id="sHot">0<small>条</small></div></div>
+    <div class="stat jump" data-go="secTopic" role="button" tabindex="0"><div class="k">选题推荐</div><div class="v" id="sTopic">10<small>条</small></div></div>
   </div>
 
   <div id="page-today">
-  <section>
+  <section id="secAcc">
     <div class="sec-head"><span class="sec-no">01</span><h2>对标账号矩阵</h2></div>
     <p class="sec-desc">按平台分层的候选池：抖音重「完播与商单」、小红书重「可照做的步骤」、B站重「讲透一件事」、X 重「一手信号」、YouTube 重「栏目化」。卡片里的「对标点」是可以直接抄的动作，不是账号简介。</p>
     <div class="grid" id="accGrid"></div>
   </section>
 
-  <section>
+  <section id="secWork">
     <div class="sec-head"><span class="sec-no">02</span><h2>窗口内作品追踪</h2></div>
     <p class="sec-desc">上半部分是时间窗口内确实在更新的内容，下半部分是窗口外的代表性作品，拆结构用。抖音 / 小红书 / B站 的精确发布明细要平台后台或第三方数据（飞瓜、新红）才拿得到，这里只用公开可检索的信息。</p>
     <div class="subhead"><span class="bar"></span><span>窗口内新发布</span><span class="cnt" id="cNew">0</span></div>
@@ -269,13 +276,13 @@
     <div class="wlist" id="workRep"></div>
   </section>
 
-  <section>
+  <section id="secHot">
     <div class="sec-head"><span class="sec-no">03</span><h2>方向热点雷达</h2></div>
     <p class="sec-desc">只留「能拍成内容」的热点：每条都给了可拍角度。纯融资公告、纯参数表，对短视频没有转化价值的不进这个列表。</p>
     <div class="hgrid" id="hotGrid"></div>
   </section>
 
-  <section>
+  <section id="secTopic">
     <div class="sec-head"><span class="sec-no">04</span><h2>选题推荐（10 条）</h2><button class="chip sm" id="favFilter" style="margin-left:auto">只看收藏 <span id="favCount">0</span></button></div>
     <p class="sec-desc">按「24 小时热点 × 你的账号条件（AI 新手 + 数字人 + 每天 2 小时）」配对，优先选一个人就能拍完的，不选需要团队和素材库的。</p>
     <div class="lockwrap locked" id="lockWrap">
@@ -745,6 +752,27 @@ window.addEventListener("hashchange",()=>{
   if(["today","about"].indexOf(p) >= 0){ showPage(p); }
 });
 showPage((location.hash || "#today").replace("#",""));
+
+/* 顶部统计卡 → 点击跳到对应模块 */
+(function(){
+  var HEAD = 96;
+  function go(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - HEAD;
+    window.scrollTo({top: Math.max(0, y), behavior: "smooth"});
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
+    setTimeout(function(){ el.classList.remove("flash"); }, 1200);
+  }
+  Array.from(document.querySelectorAll(".stat.jump")).forEach(function(c){
+    c.addEventListener("click", function(){ go(c.dataset.go); });
+    c.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(c.dataset.go); }
+    });
+  });
+})();
 
 
 
