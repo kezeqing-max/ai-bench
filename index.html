@@ -167,6 +167,7 @@
 
   .gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(6,8,12,.93)}
   .gate.hide{display:none}
+  .navonly{font-size:12.5px;font-weight:800;color:#8b96a8;letter-spacing:.5px;padding:0 2px}
   .stat.jump{cursor:pointer;transition:border-color .18s,transform .18s,background .18s}
   .stat.jump:hover{border-color:rgba(94,234,212,.5);transform:translateY(-2px);background:rgba(94,234,212,.05)}
   .stat.jump:focus-visible{outline:2px solid rgba(94,234,212,.6);outline-offset:2px}
@@ -245,8 +246,7 @@
     </div>
 
     <nav class="nav" id="nav">
-      <button class="navbtn on" data-page="today">今日榜单</button>
-      <button class="navbtn" data-page="about">方法与边界</button>
+      <span class="navonly">今日榜单</span>
     </nav>
   </div>
 </header>
@@ -301,38 +301,7 @@
 
   </div><!-- /page-today -->
 
-  <div id="page-about" style="display:none">
-    <section>
-      <div class="sec-head"><span class="sec-no">06</span><h2>方法与边界</h2></div>
-      <div class="prose">
-        <h3>每天这一版是怎么来的</h3>
-        <p>每天凌晨三点自动跑一次：先抓公开榜单页和开放接口，再用固定查询模板补充账号动态，最后人工过一遍，把不能核实的条目剔掉。页面上所有时间都是<b>信息源发布的时间</b>，不是抓取时间。</p>
-
-        <h3>数据分三层，页面逐条标注</h3>
-        <table class="dt">
-          <tr><th>层级</th><th>来源</th><th>能覆盖什么</th></tr>
-          <tr><td>A 级</td><td>YouTube 开放接口、B站公开接口、飞瓜/蝉妈妈公开榜单页</td><td>账号级粉丝与增粉、YouTube 与 B站的窗口内新发布</td></tr>
-          <tr><td>B 级</td><td>权威媒体报道、官方博客</td><td>行业热点、模型发布、政策变化</td></tr>
-          <tr><td>C 级</td><td>二手转载、社区讨论</td><td>只做线索，不展示具体数字</td></tr>
-        </table>
-
-        <h3>明确拿不到的</h3>
-        <p>抖音、小红书的<b>单条作品播放量与发布时间</b>，不登录平台无法穷举。任何声称能稳定拿到这两项的工具，要么用登录态爬取（违反平台协议、封号风险高），要么买了第三方数据。这里选择不碰，改用「窗口外·代表作」来承载拆解需求。</p>
-
-        <h3>为什么一个账号的粉丝数会有几个版本</h3>
-        <p>同一条数据在不同来源的统计口径与时间点不同，会出现差异。页面统一取<b>发布日期最新</b>的那个来源，并显示来源名，不做平均、不猜。</p>
-
-        <h3>合规</h3>
-        <p>只采集公开、无需登录可见的内容；不使用登录态批量抓取；不展示非公开指标（完播率、涨粉曲线等）。站内 AI 生成的文字摘要按规定加标识。</p>
-
-        <h3>收费</h3>
-        <p>现阶段<b>全部功能免费开放</b>，不做付费、不做试用限制。先把「数据准不准、选题实不实」这两件事做好，再谈收费；在此之前上付费墙，只会让人发现数据不够硬。</p>
-
-        <h3>版本</h3>
-        <p>2026-12-10 03:30 第一版上线，覆盖四个模块。之后每天 03:10 自动出一版，覆盖上一版。</p>
-      </div>
-    </section>
-  </div>
+  
 
   <footer>
     <b>本期口径</b>：以 2026-12-10 03:30（UTC+8）为基准向前推算，默认近 24 小时，可切 48h / 7天 / 30天 / 全部。<br>
@@ -731,27 +700,11 @@ $("favFilter").addEventListener("click",()=>{
   render();
 });
 
-function showPage(p){
-  ["today","about"].forEach(k=>{
-    const el = document.getElementById("page-"+k);
-    if(el){ el.style.display = (k === p ? "" : "none"); }
-  });
-  Array.from(document.querySelectorAll("#nav .navbtn")).forEach(b=>{
-    b.classList.toggle("on", b.dataset.page === p);
-  });
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-document.getElementById("nav").addEventListener("click",e=>{
-  const b = e.target.closest("[data-page]");
-  if(!b) return;
-  const p = b.dataset.page;
-  if(location.hash !== "#"+p){ location.hash = p; } else { showPage(p); }
-});
-window.addEventListener("hashchange",()=>{
-  const p = (location.hash || "#today").replace("#","");
-  if(["today","about"].indexOf(p) >= 0){ showPage(p); }
-});
-showPage((location.hash || "#today").replace("#",""));
+/* 单页结构：只有「今日榜单」一个视图，导航不再切换页面 */
+(function(){
+  var t = document.getElementById("page-today");
+  if(t){ t.style.display = ""; }
+})();
 
 /* 顶部统计卡 → 点击跳到对应模块 */
 (function(){
