@@ -754,8 +754,18 @@ render();
 
   function saveStore(){
     mem = true;
+    // 永久记住（浏览器本地），换设备/清缓存/无痕才需要重输
     safeLS(function(){ localStorage.setItem(KEY, "ok"); return 1; }, 0);
-    safeLS(function(){ document.cookie = KEY + "=ok; path=/; max-age=2592000"; return 1; }, 0);
+    safeLS(function(){ document.cookie = KEY + "=ok; path=/; max-age=31536000; SameSite=Lax"; return 1; }, 0);
+  }
+
+  // 支持带码直达：?k=AI2046 或 #k=AI2046，自动激活并记住
+  function autoCode(){
+    try{
+      var q = String(location.search || "") + "&" + String(location.hash || "").replace("#","k=");
+      var m = q.match(/[?&](?:k|code)=([^&]+)/i);
+      return m ? norm(decodeURIComponent(m[1])) : "";
+    }catch(e){ return ""; }
   }
 
   function showGate(show){
@@ -781,6 +791,8 @@ render();
   }
 
   function init(){
+    var ac = autoCode();
+    if(ac && CODES.indexOf(ac) >= 0){ saveStore(); }
     var btn = $("gateBtn");
     if(btn){ btn.addEventListener("click", attempt); }
     var inp = $("gateInput");
