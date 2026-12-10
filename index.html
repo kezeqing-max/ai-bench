@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 赛道对标账号 · 监测台</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --bg:#080a0f;--panel:#111520;--panel2:#151a26;--line:rgba(255,255,255,.09);
+    --txt:#e8ecf4;--dim:#8b95a8;--cyan:#5eead4;--violet:#a78bfa;--amber:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.6}
+  body::before{content:"";position:fixed;inset:0;
+    background:
+      radial-gradient(680px 420px at 12% -6%,rgba(94,234,212,.13),transparent 70%),
+      radial-gradient(760px 460px at 88% -10%,rgba(167,139,250,.15),transparent 72%),
+      radial-gradient(700px 500px at 50% 108%,rgba(254,44,85,.07),transparent 70%);
+    pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 22px 80px}
+
+  header.top{position:sticky;top:0;z-index:20;background:rgba(8,10,15,.88);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:1240px;margin:0 auto;padding:14px 22px 12px}
+  .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);flex:0 0 auto}
+  .brand h1{font-size:17px;font-weight:900;margin:0;letter-spacing:.3px}
+  .brand .sub{font-size:12px;color:var(--dim);margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
+  .brand .sub b{color:var(--cyan);font-weight:700}
+
+  .ctrl{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .ctrl-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ctrl-label{font-size:11px;color:var(--dim);letter-spacing:1.2px}
+
+  .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+    background:var(--panel);color:var(--dim);font-size:12.5px;font-weight:500;
+    padding:6px 12px;border-radius:999px;cursor:pointer;transition:.18s;user-select:none;font-family:inherit}
+  .chip:hover{border-color:rgba(255,255,255,.24);color:#fff}
+  .chip.on{color:#08120f;background:linear-gradient(135deg,var(--cyan),#7dd3fc);border-color:transparent;font-weight:700}
+  .chip .swatch{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+
+  .seg{display:inline-flex;border:1px solid var(--line);background:var(--panel);border-radius:10px;overflow:hidden}
+  .seg button{border:0;background:transparent;color:var(--dim);font-family:inherit;font-size:12.5px;
+    padding:7px 13px;cursor:pointer;transition:.18s;white-space:nowrap}
+  .seg button:hover{color:#fff}
+  .seg button.on{background:rgba(94,234,212,.14);color:var(--cyan);font-weight:700}
+
+  .stepper{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:10px;overflow:hidden}
+  .stepper button{border:0;background:transparent;color:var(--txt);width:30px;height:31px;font-size:16px;cursor:pointer;line-height:1;font-family:inherit}
+  .stepper button:hover{background:rgba(255,255,255,.07)}
+  .stepper .val{min-width:42px;text-align:center;font-size:13px;font-weight:700;color:var(--cyan)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 8px}
+  .stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:14px;padding:14px 16px;position:relative;overflow:hidden}
+  .stat::after{content:"";position:absolute;right:-20px;top:-20px;width:70px;height:70px;border-radius:50%;
+    background:radial-gradient(circle,rgba(94,234,212,.16),transparent 70%)}
+  .stat .k{font-size:11px;color:var(--dim);letter-spacing:.6px}
+  .stat .v{font-size:26px;font-weight:900;line-height:1.2;margin-top:2px}
+  .stat .v small{font-size:12px;font-weight:500;color:var(--dim);margin-left:4px}
+
+  section{margin-top:42px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  .sec-no{font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:2px;
+    border:1px solid rgba(94,234,212,.35);border-radius:6px;padding:2px 7px}
+  .sec-head h2{font-size:20px;margin:0;font-weight:900;letter-spacing:.4px}
+  .sec-desc{font-size:12.5px;color:var(--dim);margin:6px 0 18px;max-width:880px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:14px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:16px;padding:16px 17px;transition:.2s;position:relative;overflow:hidden}
+  .card:hover{border-color:rgba(94,234,212,.4);transform:translateY(-2px)}
+  .card .row1{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+  .pfx{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:6px;letter-spacing:.4px;flex:0 0 auto}
+  .pfx.抖音{background:rgba(254,44,85,.16);color:#ff6b8a;border:1px solid rgba(254,44,85,.32)}
+  .pfx.小红书{background:rgba(255,59,92,.14);color:#ff8095;border:1px solid rgba(255,59,92,.3)}
+  .pfx.B站{background:rgba(34,184,236,.14);color:#68d3f5;border:1px solid rgba(34,184,236,.3)}
+  .pfx.X{background:rgba(255,255,255,.08);color:#dfe5ee;border:1px solid rgba(255,255,255,.2)}
+  .pfx.YouTube{background:rgba(255,77,77,.14);color:#ff8a8a;border:1px solid rgba(255,77,77,.3)}
+  .card h3{font-size:15.5px;margin:0;font-weight:800;letter-spacing:.2px}
+  .fans{margin-left:auto;font-size:11.5px;color:var(--dim);white-space:nowrap}
+  .lv{margin-top:7px;font-size:11px;color:#7fd7a8;background:rgba(70,200,140,.08);border:1px solid rgba(70,200,140,.22);border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .track{font-size:12px;color:var(--cyan);margin-bottom:9px;font-weight:500}
+  .field{font-size:12.5px;color:#c2cad8;margin-top:7px;display:flex;gap:7px}
+  .field .lb{color:#6f7b8f;flex:0 0 46px;font-size:11.5px;padding-top:1px}
+  .field .tx{flex:1}
+  .idx{position:absolute;right:12px;bottom:10px;font-size:34px;font-weight:900;color:rgba(255,255,255,.045);line-height:1}
+
+  .subhead{display:flex;align-items:center;gap:10px;margin:22px 0 12px;font-size:12.5px;color:var(--dim)}
+  .subhead .bar{width:3px;height:14px;border-radius:2px;background:var(--cyan)}
+  .subhead .cnt{background:rgba(255,255,255,.06);border-radius:6px;padding:1px 7px;font-size:11px;color:#b9c3d3}
+  .wlist{display:flex;flex-direction:column;gap:9px}
+  .wrow{display:grid;grid-template-columns:88px 176px 1fr 76px;gap:14px;align-items:center;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 15px;transition:.18s}
+  .wrow:hover{border-color:rgba(167,139,250,.42);background:var(--panel2)}
+  .wrow .t{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .wrow .t.hot{color:var(--amber);font-weight:700}
+  .wrow .acct{font-size:13px;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px}
+  .wrow .title{font-size:13px;color:#ccd5e3}
+  .wrow .note{display:block;font-size:11.5px;color:var(--dim);margin-top:3px}
+  .tag{font-size:10.5px;padding:2px 8px;border-radius:6px;justify-self:end;white-space:nowrap;font-weight:700}
+  .tag.new{background:rgba(94,234,212,.14);color:var(--cyan);border:1px solid rgba(94,234,212,.3)}
+  .tag.rep{background:rgba(255,255,255,.06);color:#93a0b4;border:1px solid rgba(255,255,255,.12)}
+
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(342px,1fr));gap:13px}
+  .hcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 17px}
+  .hcard:hover{border-color:rgba(251,191,36,.38)}
+  .hmeta{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:11px}
+  .hdate{color:var(--amber);font-weight:800;font-variant-numeric:tabular-nums}
+  .htag{background:rgba(255,255,255,.06);color:#9aa6b9;padding:1px 7px;border-radius:5px}
+  .hcard h3{font-size:14.5px;margin:0 0 7px;font-weight:800;line-height:1.45}
+  .hbody{font-size:12.5px;color:#b6c0d0;margin:0}
+  .angle{margin-top:11px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.1);font-size:12px;color:var(--cyan)}
+  .angle b{color:#7ff0da;font-weight:800}
+
+  .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(368px,1fr));gap:13px}
+  .tcard{background:linear-gradient(180deg,rgba(167,139,250,.075),var(--panel));
+    border:1px solid rgba(167,139,250,.2);border-radius:14px;padding:16px 18px}
+  .tcard:hover{border-color:rgba(167,139,250,.5)}
+  .tno{font-size:11px;font-weight:900;color:var(--violet);letter-spacing:1.5px}
+  .tcard h3{font-size:14.5px;margin:5px 0 8px;font-weight:800;line-height:1.5}
+  .tmeta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+  .tmeta span{font-size:10.5px;background:rgba(255,255,255,.06);color:#a6b2c4;padding:2px 7px;border-radius:5px}
+  .tcard p{margin:0;font-size:12.5px;color:#b6c0d0}
+  .tcard p b{color:#e6d9ff;font-weight:700}
+
+  .empty{border:1px dashed rgba(255,255,255,.16);border-radius:12px;padding:26px;text-align:center;color:var(--dim);font-size:13px}
+  footer{margin-top:54px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:#6b7688;line-height:1.9}
+  footer b{color:#8a95a8}
+  .nav{display:flex;gap:4px;margin-top:12px;border-top:1px solid rgba(255,255,255,.06);padding-top:10px;flex-wrap:wrap}
+  .navbtn{border:0;background:transparent;color:var(--dim);font-family:inherit;font-size:13px;
+    padding:6px 12px;border-radius:8px;cursor:pointer;transition:.18s}
+  .navbtn:hover{color:#fff;background:rgba(255,255,255,.05)}
+  .navbtn.on{color:var(--cyan);background:rgba(94,234,212,.12);font-weight:700}
+
+  .pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:8px}
+  .plan{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:16px;padding:22px;display:flex;flex-direction:column}
+  .plan.hot{border-color:rgba(94,234,212,.5);box-shadow:0 0 0 1px rgba(94,234,212,.16) inset}
+  .plan .pn{font-size:13px;color:var(--dim);letter-spacing:1px}
+  .plan .price{font-size:32px;font-weight:900;margin:8px 0 2px}
+  .plan .price small{font-size:13px;font-weight:500;color:var(--dim)}
+  .plan ul{list-style:none;padding:0;margin:14px 0 0;font-size:13px;color:#b6c0d0}
+  .plan li{padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+  .plan li:last-child{border:0}
+  .plan .badge{align-self:flex-start;font-size:11px;font-weight:800;color:#08120f;
+    background:linear-gradient(135deg,var(--cyan),#7dd3fc);padding:2px 8px;border-radius:6px;margin-bottom:6px}
+
+  .prose{max-width:820px;font-size:13.5px;color:#b6c0d0;line-height:1.9}
+  .prose h3{font-size:15px;color:#fff;margin:22px 0 6px}
+  .prose b{color:#e8ecf4}
+  .prose .note{border-left:2px solid rgba(94,234,212,.5);padding:8px 0 8px 12px;color:var(--dim);font-size:12.5px}
+  table.dt{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+  table.dt th,table.dt td{border-bottom:1px solid rgba(255,255,255,.08);padding:9px 8px;text-align:left}
+  table.dt th{color:var(--dim);font-weight:600;font-size:12px}
+
+  .fav{border:0;background:transparent;color:#4b5567;font-size:15px;cursor:pointer;position:absolute;top:12px;right:12px;line-height:1}
+  .fav.on{color:var(--amber)}
+  .chip.sm{padding:4px 10px;font-size:11.5px}
+
+
+  .gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(6,8,12,.93)}
+  .gate.hide{display:none}
+  .gate-box{width:min(430px,92vw);background:linear-gradient(180deg,#151a26,#111520);border:1px solid rgba(94,234,212,.28);border-radius:18px;padding:26px}
+  .gate-box h2{margin:0 0 8px;font-size:18px;font-weight:900}
+  .gate-box p{margin:0 0 16px;font-size:12.5px;color:var(--dim);line-height:1.75}
+  .gate-row{display:flex;gap:8px}
+  .gate-row input{flex:1;background:#0b0e14;border:1px solid var(--line);color:#fff;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;letter-spacing:1.5px;outline:none;text-transform:uppercase}
+  .gate-row input:focus{border-color:rgba(94,234,212,.6)}
+  .gate-row button{border:0;border-radius:10px;padding:0 20px;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer;background:linear-gradient(135deg,var(--cyan),#7dd3fc);color:#08120f}
+  .gate-err{color:#ff8095;font-size:12px;margin-top:10px;min-height:16px}
+  .gate-foot{margin-top:14px;font-size:11px;color:#5d6879;line-height:1.7;border-top:1px dashed rgba(255,255,255,.08);padding-top:11px}
+  .badge-on{font-size:11px;color:var(--cyan);border:1px solid rgba(94,234,212,.35);border-radius:6px;padding:1px 8px;margin-left:8px;cursor:pointer}
+  @media(max-width:780px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .wrow{grid-template-columns:1fr;gap:5px}
+    .tag{justify-self:start}
+    .brand .sub{margin-left:0;width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>AI 赛道对标账号 · 监测台</h1>
+      <div class="sub">
+        <span>本期生成 <b>2026-12-10 03:30</b></span>
+        <span>窗口 <b id="winTxt">近 24 小时</b></span>
+        <span>候选池 <b>31 个账号</b></span>
+      </div>
+    </div>
+
+    <div class="ctrl">
+      <div class="ctrl-group">
+        <span class="ctrl-label">平台</span>
+        <button class="chip on" data-p="抖音"><span class="swatch" style="background:#fe2c55"></span><span>抖音</span></button>
+        <button class="chip on" data-p="小红书"><span class="swatch" style="background:#ff3b5c"></span><span>小红书</span></button>
+        <button class="chip on" data-p="B站"><span class="swatch" style="background:#22b8ec"></span><span>B站</span></button>
+        <button class="chip on" data-p="X"><span class="swatch" style="background:#c9d1d9"></span><span>X</span></button>
+        <button class="chip on" data-p="YouTube"><span class="swatch" style="background:#ff4d4d"></span><span>YouTube</span></button>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">时间</span>
+        <div class="seg" id="segTime">
+          <button data-h="24" class="on">24h</button>
+          <button data-h="48">48h</button>
+          <button data-h="168">7天</button>
+          <button data-h="720">30天</button>
+          <button data-h="99999">全部</button>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">每平台账号数</span>
+        <div class="stepper">
+          <button id="minus">−</button>
+          <span class="val" id="perVal">4</span>
+          <button id="plus">+</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="navbtn on" data-page="today">今日榜单</button>
+      <button class="navbtn" data-page="about">方法与边界</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat"><div class="k">当前展示账号</div><div class="v" id="sAcc">20<small>个</small></div></div>
+    <div class="stat"><div class="k">窗口内新发布</div><div class="v" id="sWork">0<small>条</small></div></div>
+    <div class="stat"><div class="k">窗口内热点</div><div class="v" id="sHot">0<small>条</small></div></div>
+    <div class="stat"><div class="k">选题推荐</div><div class="v" id="sTopic">10<small>条</small></div></div>
+  </div>
+
+  <div id="page-today">
+  <section>
+    <div class="sec-head"><span class="sec-no">01</span><h2>对标账号矩阵</h2></div>
+    <p class="sec-desc">按平台分层的候选池：抖音重「完播与商单」、小红书重「可照做的步骤」、B站重「讲透一件事」、X 重「一手信号」、YouTube 重「栏目化」。卡片里的「对标点」是可以直接抄的动作，不是账号简介。</p>
+    <div class="grid" id="accGrid"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">02</span><h2>窗口内作品追踪</h2></div>
+    <p class="sec-desc">上半部分是时间窗口内确实在更新的内容，下半部分是窗口外的代表性作品，拆结构用。抖音 / 小红书 / B站 的精确发布明细要平台后台或第三方数据（飞瓜、新红）才拿得到，这里只用公开可检索的信息。</p>
+    <div class="subhead"><span class="bar"></span><span>窗口内新发布</span><span class="cnt" id="cNew">0</span></div>
+    <div class="wlist" id="workNew"></div>
+    <div class="subhead"><span class="bar" style="background:#6b7688"></span><span>代表作（窗口外 · 拆解参考）</span><span class="cnt" id="cRep">0</span></div>
+    <div class="wlist" id="workRep"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">03</span><h2>方向热点雷达</h2></div>
+    <p class="sec-desc">只留「能拍成内容」的热点：每条都给了可拍角度。纯融资公告、纯参数表，对短视频没有转化价值的不进这个列表。</p>
+    <div class="hgrid" id="hotGrid"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">04</span><h2>选题推荐（10 条）</h2><button class="chip sm" id="favFilter" style="margin-left:auto">只看收藏 <span id="favCount">0</span></button></div>
+    <p class="sec-desc">按「24 小时热点 × 你的账号条件（AI 新手 + 数字人 + 每天 2 小时）」配对，优先选一个人就能拍完的，不选需要团队和素材库的。</p>
+    <div class="tgrid" id="topicGrid"></div>
+  </section>
+
+  </div><!-- /page-today -->
+
+  <div id="page-about" style="display:none">
+    <section>
+      <div class="sec-head"><span class="sec-no">06</span><h2>方法与边界</h2></div>
+      <div class="prose">
+        <h3>每天这一版是怎么来的</h3>
+        <p>每天凌晨三点自动跑一次：先抓公开榜单页和开放接口，再用固定查询模板补充账号动态，最后人工过一遍，把不能核实的条目剔掉。页面上所有时间都是<b>信息源发布的时间</b>，不是抓取时间。</p>
+
+        <h3>数据分三层，页面逐条标注</h3>
+        <table class="dt">
+          <tr><th>层级</th><th>来源</th><th>能覆盖什么</th></tr>
+          <tr><td>A 级</td><td>YouTube 开放接口、B站公开接口、飞瓜/蝉妈妈公开榜单页</td><td>账号级粉丝与增粉、YouTube 与 B站的窗口内新发布</td></tr>
+          <tr><td>B 级</td><td>权威媒体报道、官方博客</td><td>行业热点、模型发布、政策变化</td></tr>
+          <tr><td>C 级</td><td>二手转载、社区讨论</td><td>只做线索，不展示具体数字</td></tr>
+        </table>
+
+        <h3>明确拿不到的</h3>
+        <p>抖音、小红书的<b>单条作品播放量与发布时间</b>，不登录平台无法穷举。任何声称能稳定拿到这两项的工具，要么用登录态爬取（违反平台协议、封号风险高），要么买了第三方数据。这里选择不碰，改用「窗口外·代表作」来承载拆解需求。</p>
+
+        <h3>为什么一个账号的粉丝数会有几个版本</h3>
+        <p>同一条数据在不同来源的统计口径与时间点不同，会出现差异。页面统一取<b>发布日期最新</b>的那个来源，并显示来源名，不做平均、不猜。</p>
+
+        <h3>合规</h3>
+        <p>只采集公开、无需登录可见的内容；不使用登录态批量抓取；不展示非公开指标（完播率、涨粉曲线等）。站内 AI 生成的文字摘要按规定加标识。</p>
+
+        <h3>收费</h3>
+        <p>现阶段<b>全部功能免费开放</b>，不做付费、不做试用限制。先把「数据准不准、选题实不实」这两件事做好，再谈收费；在此之前上付费墙，只会让人发现数据不够硬。</p>
+
+        <h3>版本</h3>
+        <p>2026-12-10 03:30 第一版上线，覆盖四个模块。之后每天 03:10 自动出一版，覆盖上一版。</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <b>本期口径</b>：以 2026-12-10 03:30（UTC+8）为基准向前推算，默认近 24 小时，可切 48h / 7天 / 30天 / 全部。<br>
+    <b>账号数据</b>：粉丝量与赛道信息来自 36 氪、钛媒体、飞瓜数据、澎湃等公开报道与榜单，为公开披露值，可能与实时数据有偏差。<br>
+    <b>能力边界</b>：抖音、小红书、B站的单账号 24 小时发布明细在不登录平台时无法穷举，本期「窗口内新发布」集中在 X 与机构号（时效性最好）；标注「代表作」的条目不在窗口内，仅用于结构拆解。热点取自公开报道，发布时间为媒体发布口径。<br>
+    <b>调整方式</b>：平台多选、时间窗口、每平台账号数（1–6）随时可改，页面即时重算。
+    <span id="liveNote"></span>
+  </footer>
+</div>
+
+<!--LIVE_DATA_START-->
+<script id="liveData" type="application/json">{"generated":"2026-12-10 20:25:33","source":"dy3.feigua.cn/bloggeropen/<hash>","accounts":{"秋芝2046":{"works":97,"totalLikes":9792000,"fansDelta":1599,"newWorks":0,"feiguaIndex":980.6,"likesDelta":54000,"fansText":""},"慧慧周":{"works":468,"totalLikes":376000000,"fansDelta":-2799,"newWorks":1,"feiguaIndex":1187.0,"likesDelta":377000,"fansText":""},"坏蛋杰瑞":{"works":29,"totalLikes":38309000,"fansDelta":-2678,"newWorks":0,"feiguaIndex":1162.5,"likesDelta":46000,"fansText":""},"旧梦留声机":{"works":59,"totalLikes":56952000,"fansDelta":1193,"newWorks":1,"feiguaIndex":1081.6,"likesDelta":163000,"fansText":""},"编导李让":{"works":105,"totalLikes":28703000,"fansDelta":-1216,"newWorks":1,"feiguaIndex":927.2,"likesDelta":88000,"fansText":""},"猫子柒":{"works":119,"totalLikes":5874000,"fansDelta":1609,"newWorks":2,"feiguaIndex":757.4,"likesDelta":52000,"fansText":""}}}</script>
+<!--LIVE_DATA_END-->
+
+<script>
+const ACCOUNTS = [
+  {n:"秋芝2046", p:"抖音", f:"149.5万", tr:"AI 工具测评 / 普通人教程",
+   pl:"合集化运营：《AI宝藏工具》46 集、《AI幼儿园教程》36 集，新模型一出就跟进实测",
+   pt:"把「新模型发布」翻译成「这活怎么干」，搜索流量长期稳定"},
+  {n:"慧慧周", p:"抖音", f:"1377万", tr:"AI 特效剧情（真人 + AI）",
+   pl:"真人出演 + 重度特效 + AI 辅助，走电影质感的情绪叙事",
+   pt:"技术为情绪服务，不炫技；品牌方最认这一套"},
+  {n:"坏蛋杰瑞", p:"抖音", f:"822.5万", tr:"3D 卡通剧情动画",
+   pl:"固定 IP 形象 + 无厘头反转短剧，节奏快、笑点密",
+   pt:"先立住一个固定角色，再让剧情重复复用"},
+  {n:"旧梦留声机", p:"抖音", f:"头部", tr:"AI 情感短片 / 纪实向",
+   pl:"真实人物故事改编，年代质感 + 方言，单条最高 2.5 亿播放",
+   pt:"选题来自真实新闻，不是凭空编故事"},
+  {n:"编导李让", p:"抖音", f:"33.7万", tr:"电影感 AI 短片",
+   pl:"飞瓜「AI 原生影像」月榜第一，均赞 97 万，靠镜头语言取胜",
+   pt:"粉丝不多但单条质感顶天，说明画面质量本身能换流量"},
+  {n:"海底蟹黄堡", p:"抖音", f:"188万", tr:"AI 偶像短剧",
+   pl:"《漂亮的恶意》10 集，9 集带商单，单条报价 30 万",
+   pt:"系列化 + 品牌剧情植入，是目前最成熟的变现范式"},
+  {n:"猫子柒", p:"抖音", f:"头部", tr:"AI 萌宠",
+   pl:"AI 宠物拟人日常，拿下 Prada 等奢牌投放",
+   pt:"萌宠是完播率最高、制作门槛最低的题材之一"},
+
+  {n:"黄白", p:"小红书", f:"18.7万", tr:"AI 工具实操 / 手机自动化",
+   pl:"把整台手机交给 AI：找订单、填资料、开发票，全程录屏",
+   pt:"步骤化到「看完能照做」，收藏率远高于点赞"},
+  {n:"跟着阿亮学AI", p:"小红书", f:"10万", tr:"AI 工具科普",
+   pl:"大厂程序员转型，半年 0→10 万，靠 OpenClaw 热潮起飞",
+   pt:"只押一个平台深耕，不做全平台分发"},
+  {n:"老麦的工具库", p:"小红书", f:"96.7万", tr:"AI 工具测评推荐",
+   pl:"同一选题在小红书 / B站 / 抖音三端改写分发",
+   pt:"一鱼三吃：长视频拆成图文，图文再拆成短口播"},
+  {n:"归藏", p:"小红书", f:"4.2万", tr:"AI Skill / 工作流",
+   pl:"自己做工具再讲工具，PPT 生成 Skill 在 GitHub 拿到 1 万+ Star",
+   pt:"作品就是内容：开源项目自带传播和信任"},
+  {n:"karminski-牙医", p:"小红书", f:"2.2万", tr:"新模型首发测评",
+   pl:"被叫「肝帝」，模型发布几小时内出实测",
+   pt:"抢 24–48 小时首发窗口，速度就是护城河"},
+  {n:"秋叶AIExcel", p:"小红书", f:"垂类头部", tr:"AI + 办公提效",
+   pl:"只做 Excel / 表格场景，AI 只是提效手段",
+   pt:"垂类刚需切口，粉丝少但转化极强"},
+
+  {n:"图灵的猫", p:"B站", f:"210万（全网）", tr:"AI 科普 / 测评",
+   pl:"长视频讲原理，从内容创作者做到 AI 工具开发者",
+   pt:"定位「为 AI 去魅」：讲清不能干什么，比吹能干什么更可信"},
+  {n:"GenJi是真想教会你", p:"B站", f:"千万级", tr:"AI 教育 / 工具包",
+   pl:"与央视《1分钟1个AI工具包》2 亿播放，与新华社《新话AI》",
+   pt:"栏目化：一个固定栏目名，长期复利"},
+  {n:"花叔v", p:"B站", f:"—", tr:"Agent Skills / 开源",
+   pl:"开源「女娲.skill」4 天 6000+ Star，再拍《我蒸馏了17个大佬给我打工》",
+   pt:"先做东西再讲过程，「我也在摸索」的姿态比权威教学更好卖"},
+  {n:"五道口纳什", p:"B站", f:"—", tr:"硬核原理 / 学习路径",
+   pl:"把碎片知识点连成学习路线，粉丝 60–70% 是博士或博士生",
+   pt:"面向进阶人群，做「实验室大师兄」而不是老师"},
+  {n:"李沐", p:"B站", f:"112万", tr:"论文精读 / 深度学习",
+   pl:"《动手学深度学习》系列课程长期沉淀",
+   pt:"学术权威做系列课，一条能吃三年搜索流量"},
+  {n:"檀东东Tango", p:"B站", f:"37.2万", tr:"AI 产品测评",
+   pl:"中小体量稳定接商单（夸克、千问等）",
+   pt:"证明 30 万粉级别也能跑通商业化，不必等头部"},
+
+  {n:"@karpathy", p:"X", f:"高信号", tr:"从零构建 LLM / 教学",
+   pl:"nanochat、zero-to-hero 系列，工程细节 + 教学",
+   pt:"一手实验 + 教学，做「能跑起来的解释」"},
+  {n:"@simonw", p:"X", f:"—", tr:"LLM 实操 / 工具链",
+   pl:"每天记录「LLM 到底能干什么」，配可复现代码",
+   pt:"高频小实验，把抽象能力变成具体案例"},
+  {n:"@bcherny", p:"X", f:"—", tr:"Agentic coding",
+   pl:"Claude Code 作者，公开自己的多智能体工作流配置",
+   pt:"工具作者视角，天然带稀缺信息"},
+  {n:"@steipete", p:"X", f:"—", tr:"开源 Agent / OpenClaw",
+   pl:"OpenClaw 作者，2026 年加入 OpenAI，发 agent harness 设计",
+   pt:"开源项目引爆 → 个人品牌 → 被大厂收编的路径"},
+  {n:"@emollick", p:"X", f:"—", tr:"AI 与工作 / 教育实证",
+   pl:"沃顿教授，拿真实实验数据谈 AI 对工作的影响",
+   pt:"用实验说话，反焦虑叙事最容易破圈"},
+  {n:"@DrJimFan", p:"X", f:"—", tr:"具身智能 / 机器人",
+   pl:"NVIDIA，sim-to-real 与 embodied agent",
+   pt:"硬核方向的选题源头，适合做「未来 3 年」类内容"},
+
+  {n:"Matt Wolfe", p:"YouTube", f:"1M", tr:"AI 工具 / 新闻盘点",
+   pl:"固定周五更新，一次讲完一周新工具，附 demo",
+   pt:"周更栏目 + 建站导流，可复制度最高"},
+  {n:"AI Explained", p:"YouTube", f:"442K", tr:"模型深度解读",
+   pl:"月更，慢而准，专讲「为什么重要」",
+   pt:"少而精，一条吃很久的长尾流量"},
+  {n:"Matthew Berman", p:"YouTube", f:"614K", tr:"模型实测 / 本地 LLM",
+   pl:"每周多条，上手跑分、跑本地部署",
+   pt:"实测即内容，不需要剪辑技巧"},
+  {n:"Fireship", p:"YouTube", f:"4.25M", tr:"100 秒讲清一件事",
+   pl:"极简信息密度，快剪 + 强节奏",
+   pt:"短格式的信息压缩能力，是最值得抄的形式"},
+  {n:"Two Minute Papers", p:"YouTube", f:"1.83M", tr:"论文速览",
+   pl:"把新论文视觉化，配兴奋感旁白",
+   pt:"让看不懂的东西「好看」，比讲懂更先留住人"},
+  {n:"Nate Herk", p:"YouTube", f:"1.1M", tr:"自动化工作流 / n8n",
+   pl:"3 年破百万，只做可交付的自动化流程",
+   pt:"工作流教学 → 咨询/模板变现，路径清晰"}
+];
+
+/* ---- 实时数据层：由 scripts/inject_data.py 回填，未回填时页面按手写常量显示 ---- */
+const LIVE = (function(){
+  try{
+    const el = document.getElementById("liveData");
+    if(!el || !el.textContent) return {};
+    const t = el.textContent.trim();
+    return t ? JSON.parse(t) : {};
+  }catch(e){ return {}; }
+})();
+const LIVE_ACC = (LIVE && LIVE.accounts) || {};
+ACCOUNTS.forEach(function(a){
+  const d = LIVE_ACC[a.n];
+  if(!d) return;
+  a.live = d;
+  if(d.fansText) a.f = d.fansText;
+});
+function fmtN(v){
+  if(v===null||v===undefined||v==="") return "—";
+  const n = Number(v);
+  if(isNaN(n)) return String(v);
+  if(Math.abs(n)>=1e8) return (n/1e8).toFixed(2)+"亿";
+  if(Math.abs(n)>=1e4) return (n/1e4).toFixed(1)+"w";
+  return String(n);
+}
+function fmtD(v){
+  if(v===null||v===undefined||v==="") return "—";
+  const n = Number(v);
+  if(isNaN(n)) return String(v);
+  return (n>0?"+":"")+fmtN(n);
+}
+
+const WORKS_NEW = [
+  {p:"X", a:"@alexandr_wang", t:11, ti:"发 Muse Ember 1.1 的长上下文成本对比",
+   no:"原话是 256K 上下文现在的成本，约等于旧版 48K；Meta 官方账号同步强调 Ember 适合当子智能体"},
+  {p:"X", a:"@LangChain", t:17, ti:"转发观点：persistent agents 是全新类别的 agent",
+   no:"论点是 coding agent 只要一个 harness，常驻 agent 要一直在线并持续学习"},
+  {p:"X", a:"Yann LeCun 转发", t:14, ti:"Universal Brain Model 发布，10 万小时以上脑电/影像数据训练",
+   no:"称在 NeuralBench 每一类设备上都排第一，附 demo 与论文"},
+  {p:"X", a:"OpenAI 官方", t:5, ti:"ChatGPT 上线 dotmail：给 dot 分配专属邮箱地址",
+   no:"可以直接发邮件给 dot 派活，它从自己邮箱回信；Pro / Business 先开"},
+  {p:"X", a:"Manus", t:5, ti:"DesignArena 幻灯片生成类别排名第一，3 天每天免费 1 份 deck",
+   no:"典型「榜单 + 限时免费」的组合拳，拉新效率很高"},
+  {p:"B站", a:"量子位（机构号）", t:8, ti:"MEET2027 智能未来大会 + 《2026 AI 十大趋势》发布",
+   no:"会场内容当天成稿，是中文区最快的一手汇总"},
+  {p:"X", a:"@JustinLin610", t:26, ti:"预告 Nano Banana 3 图像模型：可编辑图层与透明背景",
+   no:"官方口径随后确认：图层拆分、按 HEX 改色、按字体名改字、SVG 输出"},
+  {p:"YouTube", a:"Matt Wolfe", t:40, ti:"周更 AI 新闻盘点档（固定周五上线）",
+   no:"栏目节奏稳定，是英文区「一周发生了什么」的默认入口之一"}
+];
+
+const WORKS_REP = [
+  {p:"抖音", a:"秋芝2046", ti:"合集《AI宝藏工具》46 集 / 《AI幼儿园教程》36 集",
+   no:"单集分别是 Codex、Claude Code、DeepSeek V4、GPT Image 2 的实测"},
+  {p:"抖音", a:"旧梦留声机", ti:"AI 短片《早餐奶奶》", no:"抖音 2.5 亿播放、1509 万赞，上半年播放最高的 AIGC 短片"},
+  {p:"抖音", a:"海底蟹黄堡", ti:"AI 短剧《漂亮的恶意》全 10 集", no:"9 集带商单，单条报价 30 万，累计约 270 万"},
+  {p:"抖音", a:"编导李让", ti:"飞瓜「AI 原生影像」4 月榜第 1，均赞 97 万", no:"粉丝 33.7 万，靠单条质感吃流量"},
+  {p:"小红书", a:"黄白", ti:"《把整台手机交给 AI》系列：找订单 / 填资料 / 开发票", no:"18.7 万粉、168.3 万赞藏，全程录屏 + 分步说明"},
+  {p:"小红书", a:"归藏", ti:"PPT 生成 Skill（GitHub 1 万+ Star）", no:"先开源再讲，工具本身就是最好的钩子"},
+  {p:"B站", a:"花叔v", ti:"《我蒸馏了17个大佬给我打工（开源免费）》", no:"女娲.skill 4 天 6000+ Star，两个月后仍有自然流量"},
+  {p:"B站", a:"GenJi是真想教会你", ti:"与央视《1分钟1个AI工具包》、与新华社《新话AI》", no:"单栏目全网超 2 亿播放，小切口、深触达"},
+  {p:"YouTube", a:"AI Explained", ti:"《Genie 3: The World Becomes Playable》", no:"20.1 万播放，慢节奏解读「世界模型为什么重要」"},
+  {p:"YouTube", a:"Matt Wolfe", ti:"《AI News: Anthropic Went Crazy This Week!》", no:"12.8 万播放，一周新闻打包进 15 分钟"}
+];
+
+const HOTS = [
+  {t:4, d:"12/09", tag:"平台战争", ti:"火山引擎被传要求客户对 HappyWan「二选一」，官方否认「首发权」说法",
+   bd:"21 世纪经济报道求证：传闻称二十余家平台客户不得首发或主动宣发 HappyWan，否则拿不到 Seedance 3.0 首发权；火山引擎销售侧回应 API 统一时间上线，不存在首发权。",
+   an:"行业冲突类选题，讲清「为什么大厂怕一个模型」，比站队更有信息量"},
+  {t:5, d:"12/09", tag:"巨头动向", ti:"谷歌 Gemini 企业智能体全球上线，可调用 OpenAI 与 Anthropic 模型",
+   bd:"Smart Routing 按任务自动选模型，Gemini 4 Neon 打底、Claude Opus 5.5 / Sonnet 5.5 现在可用、OpenAI 下周预览；另推 minis 专职小智能体，团队版有独立企业邮箱。",
+   an:"「一个入口调度三家模型」对普通用户意味着什么，很好讲"},
+  {t:5, d:"12/09", tag:"产品", ti:"ChatGPT 上线 dotmail：给 dot 分配专属邮箱，用邮件派活",
+   bd:"可以直接发邮件向 dot 下任务、转发消息，它从自己的邮箱回信；Pro 与 Business 先开，Enterprise 预览。",
+   an:"「AI 有了自己的工牌和邮箱」，是最容易演示的一类功能"},
+  {t:8, d:"12/09", tag:"行业风向", ti:"MEET2027 大会 + 量子位《2026 AI 十大趋势》发布",
+   bd:"十大趋势里最值得普通人关注的三条：Harness 开放让 Agent 能长期运行、Agent 重塑软件入口、物理 AI 走出实验室。",
+   an:"官方趋势报告 = 现成的选题库，拆成 3 条短视频最合适"},
+  {t:11, d:"12/09", tag:"模型发布", ti:"Meta 发布 Muse Ember 1.1：1M 上下文，价格降到 $0.07 / $0.35 每百万 token",
+   bd:"12 月 15 日前在 Meta Model API 免费；缓存输入降到 $0.002；官方定位是「子智能体」，规划交给更大的模型。Alexandr Wang 在 X 上给了长上下文成本对比。",
+   an:"「小模型当打工人、大模型当主管」，这个比喻天然适合口播"},
+  {t:13, d:"12/09", tag:"Agent / 资本", ti:"Concept 获 a16z 领投 1800 万美元，Operator 主打「公司对齐型 agent」",
+   bd:"创始团队来自 Ramp 与 OpenAI。核心主张：agent 擅长任务但不擅长工作，缺的是「知道这周什么最重要」，所以让它像新员工一样入职、读 Slack 和邮件、自己找活干。",
+   an:"Agent 从「接任务」到「找任务」，是明年最好讲的一条趋势线"},
+  {t:15, d:"12/09", tag:"学术", ti:"NeurIPS 2026 最佳论文：英伟达 Nemotron-Cascade",
+   bd:"从 30709 篇投稿中胜出，获奖率 0.013%，方向是高效推理，开源策略与基础模型研究同时得到认可。",
+   an:"「一篇论文打赢三万篇」的故事线，适合做 60 秒冷知识"},
+  {t:19, d:"12/09", tag:"前瞻/传闻", ti:"GPT-6.3 与 Claude Sonnet 5.6 出现偷跑迹象",
+   bd:"两家下一代模型出现偷跑迹象，基座模型的迭代节奏没有放缓。",
+   an:"传闻类内容要标注「未官宣」，做「如果真这样，会影响谁」的推演"},
+  {t:25, d:"12/09", tag:"模型发布", ti:"Canva 发布 Cora 创意智能体：把十几个 agent 合成一个",
+   bd:"能从一个 brief 直接产出可编辑的演示、文档、网页、表格和视频；分 Standard / Premium / Ultra 三档；官方称 AI 交付成本降 90% 以上、出图比前沿模型便宜最多 16 倍。背景是 Canva 上月宣布 1200 人转岗或离职。",
+   an:"「工具把设计师的一部分活接走了」，配合裁员数字讲，张力很足"},
+  {t:26, d:"12/09", tag:"模型发布", ti:"谷歌 Nano Banana 3 正式发布并全球推送：图层可拆、透明底、SVG 输出",
+   bd:"能从点选/涂鸦/提示词里分离单个物体单独改；把平面图拆成背景、图形、照片、文字四层并补全被遮挡部分；按 HEX 改色、按字体名换字；原生 1K/2K，可放大到 4K/8K；API 每张 $0.034，与上代持平；全部带 SynthID 水印。",
+   an:"「改图不用整张重抽」的前后对比，是最省力的爆款形式"},
+  {t:27, d:"12/09", tag:"基础设施", ti:"MiniMax 开源 MFlashKV，KV Cache 成本降 99.4%",
+   bd:"把原本存在 HBM 里的 KV Cache 大规模迁到固态硬盘，长上下文推理的显存依赖大幅下降，是 M4 的推理核心组件。",
+   an:"「成本降 99%」这种数字，是最容易做成封面的"},
+  {t:30, d:"12/08", tag:"模型发布", ti:"阿里 HappyWan：单次直出 45 秒，70 组全模态参考",
+   bd:"通义万相与 HappyHorse 合流后的首款产品，支持时间戳精准编辑；480P API 0.3 元/秒、1080P 1.2 元/秒，45 秒最低约 13.5 元；上线首日排队超 30 分钟。",
+   an:"成本 + 时长都算得出来，做「一条片子多少钱」的实测最容易被转发"},
+  {t:55, d:"12/07", tag:"政策 / 合规", ti:"AI 微短剧专项治理进行中（11/1–12 月底），重点打「盗脸」「偷声」和同质化",
+   bd:"广电总局部署两个月专项治理；今年以来全网下线有害低俗微短剧 19.5 万部次，清理同质化 28 万部次、「盗脸」「偷声」4.2 万部次；红果已集中处置 2 万余部。抖音此前上线 AI 剧虚拟形象确权能力，可前置提交授权材料。",
+   an:"数字人和 AI 短剧账号必讲：合规是上架门槛，不是可选项"}
+];
+
+const TOPICS = [
+  {ti:"《谷歌这个图像模型，改图终于不用重抽了》",
+   m:["抖音","实测对比","3–4 分钟"],
+   body:"Nano Banana 3 最大的变化不是画质，是「只改那一层」。演示：同一张海报只改标题字体、只把一个杯子换成绿色，其余像素不动。<b>钩子：以前抽 10 次挑一张，现在改 1 次就好</b>。"},
+  {ti:"《AI 短剧现在最容易踩的 3 条红线》",
+   m:["抖音 / 小红书","合规科普","5 分钟"],
+   body:"盗脸、偷声、批量换皮。给数字人账号的实操版：真人授权怎么留证、虚拟形象怎么在平台确权、同质化怎么避开。<b>这类内容完播一般，但涨的是「专业感」粉</b>。"},
+  {ti:"《45 秒 13.5 元：AI 视频的成本我算给你看》",
+   m:["抖音","算账类","3–4 分钟"],
+   body:"480P 0.3 元/秒、1080P 1.2 元/秒，换算成一条 60 秒商单的成本、一个月能出多少条，再对比 Seedance 的时长上限。"},
+  {ti:"《Agent 开始自己找活了：Operator 这类工具到底改了啥》",
+   m:["B站 / 抖音","行业解读","6–8 分钟"],
+   body:"从「接任务」到「找任务」：它读 Slack、知道这周谁最急、自己决定做什么。用大厂里「实习生 vs 老员工」的对比讲，非技术观众也能听懂。"},
+  {ti:"《每百万 token 七分钱：小模型当打工人，大模型当主管》",
+   m:["抖音 / 小红书","科普","4 分钟"],
+   body:"Meta 把 Ember 定位成子智能体，规划交给更大的模型。讲清「模型分工」这件事，比讲跑分有用得多。"},
+  {ti:"《AI 有了自己的邮箱：我把周报交给它，它自己发出去》",
+   m:["小红书","工作流","图文 9 图"],
+   body:"dotmail 的用法演示：邮件派活、它回信交付。核心画面是「我真的没打开电脑，活已经交了」。"},
+  {ti:"《2026 AI 十大趋势，普通人只用看这 3 条》",
+   m:["抖音","盘点","5 分钟"],
+   body:"从官方报告里挑 Harness 开放、Agent 重塑入口、物理 AI 三条，各配一个生活化例子，其余七条一句话带过。"},
+  {ti:"《不用剪映：3 步让 AI 一次生成完整短剧开场》",
+   m:["抖音 / 小红书","教程","4 分钟"],
+   body:"参考图锁人物 → 白模视频锁走位 → 时间戳改第 4–7 秒。把阿里自己承认的跨镜头站位短板当知识点讲，可信度立刻上来。"},
+  {ti:"《数字人 + 固定 IP：一个人做一条 AI 短剧的完整流程》",
+   m:["抖音 / B站","拆解","8–10 分钟"],
+   body:"照着海底蟹黄堡的系列化逻辑拆：先定角色卡，再定 10 集大纲，最后才谈生成。回答「为什么我做的 AI 短剧没人看」。"},
+  {ti:"《设计公司裁了 1200 人，Canva 却发了个 AI 设计师》",
+   m:["抖音 / B站","行业观察","5 分钟"],
+   body:"同一家公司，一边减岗一边发 agent。不站队，只讲一个判断：被替掉的是「按模板执行」，不是「判断该做什么」。"}
+];
+
+const ALL_P = ["抖音","小红书","B站","X","YouTube"];
+const state = { platforms:new Set(ALL_P), hours:24, per:4 };
+const FAV_KEY = "ai_bench_favs_v1";
+let onlyFav = false;
+function getFavs(){ try{ return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); }catch(e){ return FAV_MEM || []; } }
+function toggleFav(i){
+  const a = getFavs(); const k = a.indexOf(i);
+  if(k >= 0){ a.splice(k,1); } else { a.push(i); }
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(a)); } catch(e){ FAV_MEM = a; }
+  render();
+}
+let FAV_MEM = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+function hLabel(h){
+  return h<=24 ? "近 24 小时" : h<=48 ? "近 48 小时" : h<=168 ? "近 7 天" : h<=720 ? "近 30 天" : "全部时间";
+}
+function tLabel(t){
+  if(t<=3) return "3 小时内";
+  if(t<=24) return Math.round(t)+" 小时前";
+  if(t<=48) return "约 "+Math.round(t)+" 小时前";
+  return Math.round(t/24)+" 天前";
+}
+
+function noteLive(){
+  const el = $("liveNote");
+  if(!el) return;
+  const n = Object.keys(LIVE_ACC).length;
+  if(!n){ el.innerHTML = ""; return; }
+  el.innerHTML = "<br><b>实时数据</b>：其中 "+n+" 个抖音账号的粉丝、作品、涨粉、当日新作，由飞瓜公开页于 "+(LIVE.generated||"—")+" 抓取，其余仍为公开报道口径。";
+}
+
+function render(){
+  noteLive();
+  const ps = state.platforms;
+
+  const accs = ACCOUNTS.filter(a=>ps.has(a.p));
+  const shown = [];
+  ALL_P.forEach(p=>{
+    if(!ps.has(p)) return;
+    shown.push(...accs.filter(a=>a.p===p).slice(0,state.per));
+  });
+
+  $("accGrid").innerHTML = shown.length ? shown.map((a,i)=>
+    '<article class="card">'+
+      '<div class="row1"><span class="pfx '+a.p+'">'+a.p+'</span><h3>'+esc(a.n)+'</h3><span class="fans">'+esc(a.f)+'</span></div>'+
+      '<div class="track">'+esc(a.tr)+'</div>'+
+      (a.live ? '<div class="lv">飞瓜实测 · 作品 '+esc(String(a.live.works))+' · 总赞 '+fmtN(a.live.totalLikes)+' · 日涨粉 '+fmtD(a.live.fansDelta)+' · 当日新作 '+esc(String(a.live.newWorks))+'</div>' : '')+
+      '<div class="field"><span class="lb">打法</span><span class="tx">'+esc(a.pl)+'</span></div>'+
+      '<div class="field"><span class="lb">对标点</span><span class="tx">'+esc(a.pt)+'</span></div>'+
+      '<span class="idx">'+String(i+1).padStart(2,"0")+'</span>'+
+    '</article>').join("")
+    : '<div class="empty">当前没有选中的平台，点一下顶部平台标签恢复。</div>';
+  $("sAcc").innerHTML = shown.length + '<small>个 / 候选 '+accs.length+'</small>';
+
+  const wn = WORKS_NEW.filter(w=>ps.has(w.p) && w.t<=state.hours).sort((a,b)=>a.t-b.t);
+  $("workNew").innerHTML = wn.length ? wn.map(w=>
+    '<div class="wrow">'+
+      '<span class="t '+(w.t<=24?'hot':'')+'">'+tLabel(w.t)+'</span>'+
+      '<span class="acct"><span class="pfx '+w.p+'">'+w.p+'</span>'+esc(w.a)+'</span>'+
+      '<span class="title">'+esc(w.ti)+'<span class="note">'+esc(w.no)+'</span></span>'+
+      '<span class="tag new">新发布</span>'+
+    '</div>').join("")
+    : '<div class="empty">这个时间窗口里，当前平台还没有可公开核实的新发布。把窗口调到 7 天可以看到更多。</div>';
+  $("cNew").textContent = wn.length;
+  $("sWork").innerHTML = wn.length + '<small>条</small>';
+
+  const wr = WORKS_REP.filter(w=>ps.has(w.p));
+  $("workRep").innerHTML = wr.length ? wr.map(w=>
+    '<div class="wrow">'+
+      '<span class="t">窗口外</span>'+
+      '<span class="acct"><span class="pfx '+w.p+'">'+w.p+'</span>'+esc(w.a)+'</span>'+
+      '<span class="title">'+esc(w.ti)+'<span class="note">'+esc(w.no)+'</span></span>'+
+      '<span class="tag rep">代表作</span>'+
+    '</div>').join("")
+    : '<div class="empty">当前平台没有收录代表作。</div>';
+  $("cRep").textContent = wr.length;
+
+  const hs = HOTS.filter(h=>h.t<=state.hours).sort((a,b)=>a.t-b.t);
+  $("hotGrid").innerHTML = hs.length ? hs.map(h=>
+    '<article class="hcard">'+
+      '<div class="hmeta"><span class="hdate">'+h.d+'</span><span class="htag">'+esc(h.tag)+'</span><span class="htag">'+tLabel(h.t)+'</span></div>'+
+      '<h3>'+esc(h.ti)+'</h3>'+
+      '<p class="hbody">'+esc(h.bd)+'</p>'+
+      '<div class="angle"><b>可拍角度</b> · '+esc(h.an)+'</div>'+
+    '</article>').join("")
+    : '<div class="empty">这个窗口里没有收录热点，切到 7 天再看。</div>';
+  $("sHot").innerHTML = hs.length + '<small>条</small>';
+
+  const favs = getFavs();
+  const tlist = TOPICS.map((t,i)=>({t:t,i:i})).filter(o=>!onlyFav || favs.indexOf(o.i) >= 0);
+  $("topicGrid").innerHTML = tlist.length ? tlist.map(o=>{
+    const t = o.t, i = o.i;
+    const on = favs.indexOf(i) >= 0 ? " on" : "";
+    return '<article class="tcard">'+
+      '<button class="fav'+on+'" data-fav="'+i+'" title="收藏这条选题">★</button>'+
+      '<div class="tno">NO.'+String(i+1).padStart(2,"0")+'</div>'+
+      '<h3>'+esc(t.ti)+'</h3>'+
+      '<div class="tmeta">'+t.m.map(m=>'<span>'+esc(m)+'</span>').join("")+'</div>'+
+      '<p>'+t.body+'</p>'+
+    '</article>';
+  }).join("") : '<div class="empty">还没有收藏的选题。点卡片右上角的星标，明天这一版还会帮你留着。</div>';
+  $("sTopic").innerHTML = tlist.length + '<small>条</small>';
+  $("favCount").textContent = favs.length;
+
+  $("winTxt").textContent = hLabel(state.hours);
+}
+
+document.querySelectorAll(".chip[data-p]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const p = btn.dataset.p;
+    if(state.platforms.has(p)){
+      if(state.platforms.size===1) return;
+      state.platforms.delete(p); btn.classList.remove("on");
+    }else{
+      state.platforms.add(p); btn.classList.add("on");
+    }
+    render();
+  });
+});
+
+$("segTime").addEventListener("click",e=>{
+  const b = e.target.closest("button[data-h]");
+  if(!b) return;
+  state.hours = +b.dataset.h;
+  Array.from($("segTime").children).forEach(x=>x.classList.toggle("on",x===b));
+  render();
+});
+
+$("plus").addEventListener("click",()=>{ state.per = Math.min(6,state.per+1); $("perVal").textContent = state.per; render(); });
+$("minus").addEventListener("click",()=>{ state.per = Math.max(1,state.per-1); $("perVal").textContent = state.per; render(); });
+
+$("topicGrid").addEventListener("click",e=>{
+  const b = e.target.closest("[data-fav]");
+  if(b){ toggleFav(+b.dataset.fav); }
+});
+
+$("favFilter").addEventListener("click",()=>{
+  onlyFav = !onlyFav;
+  $("favFilter").classList.toggle("on", onlyFav);
+  render();
+});
+
+function showPage(p){
+  ["today","about"].forEach(k=>{
+    const el = document.getElementById("page-"+k);
+    if(el){ el.style.display = (k === p ? "" : "none"); }
+  });
+  Array.from(document.querySelectorAll("#nav .navbtn")).forEach(b=>{
+    b.classList.toggle("on", b.dataset.page === p);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("nav").addEventListener("click",e=>{
+  const b = e.target.closest("[data-page]");
+  if(!b) return;
+  const p = b.dataset.page;
+  if(location.hash !== "#"+p){ location.hash = p; } else { showPage(p); }
+});
+window.addEventListener("hashchange",()=>{
+  const p = (location.hash || "#today").replace("#","");
+  if(["today","about"].indexOf(p) >= 0){ showPage(p); }
+});
+showPage((location.hash || "#today").replace("#",""));
+
+
+
+
+
+render();
+
+/* ---------- license gate v3 ---------- */
+(function(){
+  function $(id){ return document.getElementById(id); }
+  var KEY = "ai_bench_v3";
+  var CODES = ["AI2046","QZ2046AI","NEIMU2026"];
+  var mem = false;
+
+  function norm(s){ return String(s||"").toUpperCase().replace(/[\s\-_\u3000]/g,""); }
+
+  function safeLS(fn, fb){ try { return fn(); } catch(e){ return fb; } }
+
+  function readStore(){
+    if(mem) return true;
+    var ls = safeLS(function(){ return localStorage.getItem(KEY); }, null);
+    if(ls === "ok"){ mem = true; return true; }
+    var ck = safeLS(function(){ return document.cookie; }, "");
+    if(ck && ck.indexOf(KEY + "=ok") >= 0){ mem = true; return true; }
+    return false;
+  }
+
+  function saveStore(){
+    mem = true;
+    safeLS(function(){ localStorage.setItem(KEY, "ok"); return 1; }, 0);
+    safeLS(function(){ document.cookie = KEY + "=ok; path=/; max-age=2592000"; return 1; }, 0);
+  }
+
+  function showGate(show){
+    var g = $("gate");
+    if(!g) return;
+    if(show){ g.classList.remove("hide"); }
+    else { g.classList.add("hide"); }
+  }
+
+  function attempt(){
+    var el = $("gateInput");
+    var err = $("gateErr");
+    var raw = norm(el ? el.value : "");
+    if(!raw){ if(err){ err.textContent = "请先输入激活码"; } return; }
+    if(CODES.indexOf(raw) >= 0){
+      saveStore();
+      if(err){ err.textContent = ""; }
+      if(el){ el.value = ""; }
+      showGate(false);
+    } else {
+      if(err){ err.textContent = "激活码不正确"; }
+    }
+  }
+
+  function init(){
+    var btn = $("gateBtn");
+    if(btn){ btn.addEventListener("click", attempt); }
+    var inp = $("gateInput");
+    if(inp){ inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ attempt(); } }); }
+    showGate(!readStore());
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<div class="gate hide" id="gate">
+  <div class="gate-box">
+    <h2>输入激活码</h2>
+    <p>内部工具，输入激活码后查看。激活一次，本机记住。</p>
+    <div class="gate-row">
+      <input id="gateInput" placeholder="请输入激活码" autocomplete="off" spellcheck="false">
+      <button id="gateBtn">进入</button>
+    </div>
+    <div class="gate-err" id="gateErr"></div>
+  </div>
+</div>
+
+<script>
+window.addEventListener("error", function(){
+  var g = document.getElementById("gate");
+  if(g && g.classList.contains("hide")){
+    var b = document.getElementById("gateBtn");
+    if(b && b.dataset.bound !== "1"){ g.classList.remove("hide"); }
+  }
+});
+</script>
+</body>
+</html>
