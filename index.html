@@ -167,6 +167,15 @@
 
   .gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(6,8,12,.93)}
   .gate.hide{display:none}
+  /* 选题区软墙 */
+  .lockwrap{position:relative}
+  .lockwrap.locked .tgrid{filter:blur(7px);pointer-events:none;user-select:none;opacity:.55}
+  .lockbox{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;border-radius:16px;background:linear-gradient(180deg,rgba(10,14,20,.82),rgba(10,14,20,.94))}
+  .lockwrap.locked .lockbox{display:flex}
+  .lockbox h3{margin:0;font-size:15px;font-weight:900}
+  .lockbox p{margin:0;font-size:12.5px;color:var(--dim);line-height:1.8;max-width:420px}
+  .lockbox .gate-row{width:min(380px,92%)}
+  .lockbox .gate-err{margin-top:2px}
   .gate-box{width:min(430px,92vw);background:linear-gradient(180deg,#151a26,#111520);border:1px solid rgba(94,234,212,.28);border-radius:18px;padding:26px}
   .gate-box h2{margin:0 0 8px;font-size:18px;font-weight:900}
   .gate-box p{margin:0 0 16px;font-size:12.5px;color:var(--dim);line-height:1.75}
@@ -269,7 +278,18 @@
   <section>
     <div class="sec-head"><span class="sec-no">04</span><h2>选题推荐（10 条）</h2><button class="chip sm" id="favFilter" style="margin-left:auto">只看收藏 <span id="favCount">0</span></button></div>
     <p class="sec-desc">按「24 小时热点 × 你的账号条件（AI 新手 + 数字人 + 每天 2 小时）」配对，优先选一个人就能拍完的，不选需要团队和素材库的。</p>
-    <div class="tgrid" id="topicGrid"></div>
+    <div class="lockwrap locked" id="lockWrap">
+      <div class="tgrid" id="topicGrid"></div>
+      <div class="lockbox" id="lockBox">
+        <h3>10 条选题 · 每日更新</h3>
+        <p>关注抖音 <b style="color:#5eead4">@KJ无限</b>，私信「邀请码」领取。<br>激活一次，本机永久记住，下次直接看。</p>
+        <div class="gate-row">
+          <input id="gateInput" placeholder="请输入邀请码" autocomplete="off" spellcheck="false">
+          <button id="gateBtn">解锁</button>
+        </div>
+        <div class="gate-err" id="gateErr"></div>
+      </div>
+    </div>
   </section>
 
   </div><!-- /page-today -->
@@ -768,11 +788,10 @@ render();
     }catch(e){ return ""; }
   }
 
-  function showGate(show){
-    var g = $("gate");
-    if(!g) return;
-    if(show){ g.classList.remove("hide"); }
-    else { g.classList.add("hide"); }
+  function lock(on){
+    var w = $("lockWrap");
+    if(!w) return;
+    if(on){ w.classList.add("locked"); } else { w.classList.remove("locked"); }
   }
 
   function attempt(){
@@ -784,7 +803,7 @@ render();
       saveStore();
       if(err){ err.textContent = ""; }
       if(el){ el.value = ""; }
-      showGate(false);
+      lock(false);
     } else {
       if(err){ err.textContent = "激活码不正确"; }
     }
@@ -797,7 +816,7 @@ render();
     if(btn){ btn.addEventListener("click", attempt); }
     var inp = $("gateInput");
     if(inp){ inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ attempt(); } }); }
-    showGate(!readStore());
+    lock(!readStore());
   }
 
   if(document.readyState === "loading"){
@@ -808,27 +827,11 @@ render();
 })();
 </script>
 
-<div class="gate hide" id="gate">
-  <div class="gate-box">
-    <h2>需要邀请码</h2>
-    <p>本页每天更新 AI 赛道对标账号与选题，仅对关注者开放。<br>
-       关注抖音 <b style="color:#5eead4">@KJ无限</b>，私信「邀请码」即可领取。<br>
-       激活一次，本机永久记住，下次直接进。</p>
-    <div class="gate-row">
-      <input id="gateInput" placeholder="请输入邀请码" autocomplete="off" spellcheck="false">
-      <button id="gateBtn">进入</button>
-    </div>
-    <div class="gate-err" id="gateErr"></div>
-  </div>
-</div>
 
 <script>
 window.addEventListener("error", function(){
-  var g = document.getElementById("gate");
-  if(g && g.classList.contains("hide")){
-    var b = document.getElementById("gateBtn");
-    if(b && b.dataset.bound !== "1"){ g.classList.remove("hide"); }
-  }
+  var w = document.getElementById("lockWrap");
+  if(w){ w.classList.remove("locked"); }
 });
 </script>
 </body>
