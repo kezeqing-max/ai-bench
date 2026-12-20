@@ -210,7 +210,7 @@
       <span class="dot"></span>
       <h1>AI 赛道对标账号 · 监测台</h1>
       <div class="sub">
-        <span>本期生成 <b>2026-12-20 03:15</b></span>
+        <span>本期生成 <b>2026-12-21 03:15</b></span>
         <span>窗口 <b id="winTxt">近 24 小时</b></span>
         <span>候选池 <b>31 个账号</b></span>
       </div>
@@ -304,7 +304,7 @@
   
 
   <footer>
-    <b>本期口径</b>：以 2026-12-20 03:15（UTC+8）为基准向前推算，默认近 24 小时，可切 48h / 7天 / 30天 / 全部。<br>
+    <b>本期口径</b>：以 2026-12-21 03:15（UTC+8）为基准向前推算，默认近 24 小时，可切 48h / 7天 / 30天 / 全部。<br>
     <b>账号数据</b>：粉丝量与赛道信息来自 36 氪、钛媒体、飞瓜数据、澎湃等公开报道与榜单，为公开披露值，可能与实时数据有偏差。<br>
     <b>能力边界</b>：抖音、小红书、B站的单账号 24 小时发布明细在不登录平台时无法穷举，本期「窗口内新发布」集中在 X 与机构号（时效性最好）；标注「代表作」的条目不在窗口内，仅用于结构拆解。热点取自公开报道，发布时间为媒体发布口径。<br>
     <b>调整方式</b>：平台多选、时间窗口、每平台账号数（1–6）随时可改，页面即时重算。
@@ -449,25 +449,20 @@ function fmtD(v){
 }
 
 const WORKS_NEW = [
-  {p:"X", a:"Meta AI / AI Daily", t:22, ti:"Meta 开源 Muse Glimmer 1.5：30B，一张消费级显卡就能本地跑",
-   no:"12/19：Apache 2.0 权重、面向 agent 与编程，用 4-bit 量化与压缩 KV cache 把 100 万 token 以上上下文塞进 32GB 内存，单张消费级 GPU 可本地运行"},
-  {p:"X", a:"Google AI / AIHOT", t:21, ti:"Gemini Helium 全球上线，免费用户也能用上",
-   no:"12/19：Gemini App 对全部用户开放，Search 的 AI Mode 向 Pro/Ultra 订阅者开放，部分 Workspace 功能同步灰度；开发者可在 Gemini API、AI Studio、Antigravity 使用；默认思考档达到 Hydrogen 最高智能分且输出 token 少 40% 以上，xhigh 档在编程轮次快至 2 倍"},
-  {p:"YouTube", a:"ITmedia / OpenAI", t:10, ti:"GPT-Live-1.2 补全细节：15 个新音色、可调「抢话」程度",
-   no:"12/19：成为 Plus/Pro/Business/Enterprise 在 ChatGPT 移动端、Codex 与 dot 的默认语音模型；iOS 与 Android 支持实时视频与屏幕共享；新增 15 个合成音色、强化多语言口音自然度与语速/轮次控制；API 新增 speech_eagerness 参数控制「多早接话」；Free 与 Go 用轻量版 Quip"},
-  {p:"B站", a:"IT之家 / 腾讯 WorkBuddy", t:10, ti:"腾讯 WorkBuddy 接入 Qwen4-Max：2.4 万亿参数、原生视觉、百万上下文",
-   no:"12/19：WorkBuddy 内置模型正式接入阿里最新一代千问 Qwen4-Max，具备原生视觉能力与百万 token 上下文；因资源紧张先向订阅用户开放，后续再放开；WorkBuddy 此前已接入 DeepSeek-V4.1-Flash、MiniMax-M4、GLM-5.4、GLM-5.3、Kimi-K3.1-Pro 等"},
-  {p:"抖音", a:"新智元 / DesignArena", t:8, ti:"Muse Video 2 登顶 DesignArena 四项视频榜，多图生视频领先第二名 106 Elo",
-   no:"12/19 报道：Meta 的 Muse Video 2 拿下 DesignArena 四项视频生成榜第一，多图生视频榜领先第二名 106 Elo；同发的 Muse Image 2 一并进入评测；Meta 由此正式进入 AI 视频生成第一梯队"},
-  {p:"B站", a:"极客公园 / LibTV", t:4, ti:"Seedance 2.6 首批接入 LibTV，「代码成片」测试上线",
-   no:"12/18 Seedance 发布 2.6，LibTV 成为首批接入平台；此前一日 LibTV 上线 Code to Video 测试功能，被视为国内视频 Agent 赛道里 Coding to Video 的先行尝试"},
-  {p:"X", a:"Anthropic", t:20, ti:"Anthropic 把下一次前沿预训练推迟至少六周",
-   no:"Anthropic 12 月 AI R&D 风险更新：原计划 11 月启动的新一代前沿基座训练推迟到 2027 年 1 月，至少延后六周，用来加强模型权重的安全措施并推进对齐；若 1 月前进展不满意，可能继续延后；小规模研发与后训练未停"},
-  {p:"X", a:"OpenAI / Etched", t:20, ti:"28 小时，AI 在陌生芯片上从零写出 kernel，跑到性能上限的 97%",
-   no:"12/19：OpenAI 与 Etched 披露，OpenAI 的模型在 Etched 的分布外定制芯片架构上从零写出 Kimi-K3 MLA kernel，并在 28 小时内优化到估算性能上限的 97%"},
-  {p:"YouTube", a:"CNBC", t:18, ti:"英伟达要求 AI 云厂商对下游客户加强尽调",
-   no:"12/19 CNBC 报道：英伟达要求租算力的 AI 云服务商持续核验下游企业身份、上报疑似违反出口管制的行为，把合规责任往下压一层"}
+  {p:"X", a:"Anthropic", t:6, ti:"Anthropic 开源 Rattle：给 AI 写的代码配一个「能证明」的编译器",
+   no:"12/17 在 GitHub 放研究预览，Apache 2.0，两天 1.1 万 star：Rust 风格语法 + 依赖类型，函数可写 requires/ensures 合约，编译成证明义务；能证明数组不越界就把运行时检查整段删掉，安全不再拖性能。配套 AnTT 证明助手，约 6 分钟重查了 Lean Mathlib 的 23 万+ 定理，还带一个用 Lean 写的 x86/Linux 可执行形式模型"},
+  {p:"X", a:"Thinking Machines", t:8, ti:"Inkling Interaction 公测：边听边看边说，还自己决定什么时候插话",
+   no:"12/17–18 开放预览：约 410B MoE、11.6B 激活，音频 token 压到 10Hz；关键是分叉并行解码——一个 call token 就长出后台分支去搜索或跑 agent，结果并回主会话，不用停对话。自报语音指数 86.9、首响 0.55 秒；美国 18+ 免费试用 15 次/天"},
+  {p:"YouTube", a:"NVIDIA / AI Daily", t:10, ti:"Nemotron-Labs-TwoTower：写得更快，靠的是「扩散」而不是「逐字猜」",
+   no:"12/20 发布：60B 拆成两座 30B 塔、每步只激活 3B 加 128 个专家模块，吞吐 2.42 倍、保留 98.7% 质量；全量双塔跑推理要两张 H100 或 A100 80G"},
+  {p:"X", a:"Meta / 10pie", t:12, ti:"Muse Glimmer 1.5 细节补全：INT4 版只要 24GB 显存就能离线跑",
+   no:"12/20 媒体补充：约 296 亿参数（含 1.8B 视觉编码器），原生吃图与视频，上下文 100 万 token+；INT4 与 NVFP4 两个量化版本分别只掉 1.3% 和 2.0% 精度，配 DFlash-2 投机解码草稿器"},
+  {p:"B站", a:"IT之家", t:16, ti:"开源权重与「能用」之间的距离，又被拉短了一截",
+   no:"12/20 中文报道：Muse Glimmer 1.5 把权重、量化版和 muse-inference 推理引擎一起发；引擎基于 PyTorch + ExecuTorch + Helion，三条命令起一个兼容 OpenAI 协议的本地 HTTP 服务，带工具调用与多会话"},
+  {p:"YouTube", a:"AI Explained", t:20, ti:"一周小结的另一种写法：不讲参数，只讲「哪件事现在能自己干完」",
+   no:"12/20 前后多档周更节目转向「任务视角」：Rattle 的自证代码、Inkling 的分叉解码、Nemotron 的扩散写法，共同点是把「模型能力」换成「一件任务端到端跑完」。这是当前最容易被普通观众理解的叙事框架"}
 ];
+
 
 
 
@@ -486,6 +481,15 @@ const WORKS_REP = [
 ];
 
 const HOTS = [
+  {t:6, d:"12/20", tag:"开源 / 编程", ti:"Rattle 把「AI 写的代码靠不靠谱」变成一道可以证明的数学题",
+   bd:"Anthropic 12/17 在 GitHub 放出 Rattle 研究预览，Apache 2.0，两天 1.1 万 star。它是带依赖类型的语言：函数能写 requires/ensures 合约，编译器把合约变成证明义务；一旦证明出数组索引不越界，运行时检查就被整段删掉——安全不必付性能代价。配套 AnTT 证明助手（Rust 写，语句级并行检查与缓存）约 6 分钟重查了 Lean Mathlib 的 23 万+ 定理；更激进的是用 Lean 写的 x86 处理器与 Linux 的可执行形式模型，能启动四核内核并跑未改动的 GCC、Python、Java、nginx。",
+   an:"别讲类型系统，讲「AI 写完代码，谁来验算」：拿一段 AI 生成的数组代码，跑一遍带检查和不带检查的耗时差，观众立刻懂"},
+  {t:8, d:"12/20", tag:"实时 / 语音", ti:"Inkling Interaction：数字人终于学会「该不该插话」",
+   bd:"Thinking Machines 12/17–18 开放 Inkling Interaction 公测：约 410B MoE、11.6B 激活，音频 token 压到 10Hz，200 毫秒一帧只花 2 进 2 出 token。差异化在分叉并行解码：不必停下对话去调工具，而是发一个 call token，从当前上下文长出后台分支去搜索、跑 agent 或另开会话，结果再并回主线；团队把这项改动开源回 SGLang。自报语音指数 86.9（Gemini 4 Live 86.6）、首响 0.55 秒，仅美国 18+ 免费试用 15 次/天、每次 6 分钟。它自己也承认：习惯等你讲完才去搜。",
+   an:"做成「打断实验」：同一段对话，一版让它等你讲完，一版开着分叉解码，看它什么时候抢话——比参数表好看十倍"},
+  {t:10, d:"12/20", tag:"架构 / 速度", ti:"英伟达用「扩散」写文本：快 2.42 倍，只掉 1.3% 质量",
+   bd:"12/20 NVIDIA 发布 Nemotron-Labs-TwoTower：60B 参数拆成两座 30B 塔，每步只激活 3B 加 128 个专家模块，用离散扩散而不是逐字自回归，吞吐提升到 2.42 倍、保留 98.7% 的原始质量，开源许可可商用。代价在硬件：全量双塔推理要两张 H100 或 A100 80G。它给普通人的信号是——「生成得慢」这件事，正在从模型层被解决，而不是靠你换更贵的卡。",
+   an:"用一句话讲清差别：自回归是「一个字一个字猜」，扩散是「一整段同时擦干净」。配一个逐字蹦 vs 整段出的对比动图"},
   {t:22, d:"12/19", tag:"开源 / 本地", ti:"30B 模型塞进 32GB 内存：Muse Glimmer 1.5 把「本地跑大模型」变成默认选项",
    bd:"Meta 12/19 开源 Muse Glimmer 1.5，Apache 2.0 权重，面向 agent 与编程场景。关键在工程而不是参数：用 4-bit 量化权重与压缩 KV cache，把 100 万 token 以上上下文压进 32GB 内存，单张消费级 GPU 就能本地跑。同一天伯克利的 FreeToken 还在用「重算换显存」的方式让 8GB 显卡跑 35B 参数——本地化这条线一天内被推了两次。",
    an:"做一期「不开会员、不联网，一台电脑能做完多少 AI 活」的实测，最能戳中被订阅费困住的人"},
@@ -524,9 +528,10 @@ const TOPICS = [
   {ti:"《不联网、不充会员：一台电脑能干完多少 AI 活》",
    m:["抖音 / B站","实测","6 分钟"],
    body:"12/19 两条同框：Meta 开源 30B 的 Muse Glimmer 1.5，用 4-bit 权重与压缩 KV cache 把百万 token 上下文塞进 32GB 内存；伯克利 FreeToken 让 8GB 的 RTX 4060 跑起 35B 参数。实测三件事：本地写口播稿、本地配音、本地出图，各要多久。<b>钩子：你每个月交的订阅费，有多少是白交的</b>。"},
-  {ti:"《数字人「太礼貌」的病，终于能调了：speech_eagerness 实测》",
-   m:["抖音","演示 / 测评","5 分钟"],
-   body:"GPT-Live-1.2 12/19 补齐细节：15 个新音色、多语言口音更自然、语速与轮次可控，API 新增 speech_eagerness 控制「多早接话」，iOS/Android 支持实时视频与屏幕共享。把参数从低到高各跑一遍，看它从「等你讲完」变成「抢你话头」。<b>钩子：会接话的 AI 才像人，会抢话的才像朋友</b>。"},
+  {ti:"《AI 写的代码，谁负责验算：Rattle 实测入门》",
+   m:["抖音 / B站","硬核科普","5 分钟"],
+   body:"12/17 Anthropic 开源 Rattle（Apache 2.0，两天 1.1 万 star）：带依赖类型的语言，函数写 requires/ensures 合约，编译器把合约变成证明义务，证出不越界就删掉运行时检查；配套 AnTT 约 6 分钟重查 Lean Mathlib 23 万+ 定理。<b>钩子：AI 越会写代码，「谁来验算」就越值钱</b>。"},
+  
   {ti:"《2.4 万亿参数但只给会员用：Qwen4-Max 接入 WorkBuddy 说明了什么》",
    m:["抖音 / 小红书","行业解读","4 分钟"],
    body:"12/19 腾讯 WorkBuddy 接入阿里 Qwen4-Max：2.4 万亿参数、原生视觉、百万上下文，因资源紧张先向订阅用户开放。它此前已接入 DeepSeek、MiniMax、GLM、Kimi 等多个模型，是一个聚合入口。讲清「聚合工具」与「单一模型」的差别，以及新手该在哪一层下注。<b>钩子：模型会换，入口不会</b>。"},
@@ -536,9 +541,10 @@ const TOPICS = [
   {ti:"《同一个 10 秒剧情，三个视频模型同台：口型和音效谁先崩》",
    m:["抖音 / B站","对比 / 测评","5 分钟"],
    body:"Meta Muse Video 2 登顶 DesignArena 四项榜，多图生视频领先 106 Elo，官方说 4–30 秒自带同步对白与音效、能拿尾帧续写。用同一段台词跑三个模型，只比三件事：口型对不对、音效有没有、镜头接不接得上。<b>钩子：榜单第一不等于你能用</b>。"},
-  {ti:"《Seedance 2.6 + Code to Video：视频开始用代码控镜头》",
-   m:["B站","教程","6 分钟"],
-   body:"Seedance 12/18 发 2.6，LibTV 首批接入；LibTV 前一日上线 Code to Video 测试。讲清「提示词控画面」到「代码控镜头」的差别：机位、时长、转场写成参数，可复用、可批量。<b>钩子：会写提示词的人多，会写调度脚本的人少</b>。"},
+  {ti:"《让数字人学会插话：Inkling 的分叉解码实测》",
+   m:["抖音","演示 / 测评","4 分钟"],
+   body:"12/17–18 Thinking Machines 开放 Inkling Interaction：410B MoE、11.6B 激活，边听边看边说，还能用 call token 长出后台分支去跑搜索和 agent，结果并回主对话；自报语音指数 86.9、首响 0.55 秒。<b>钩子：一直等你说完的 AI，其实是不敢打断你</b>。"},
+  
   {ti:"《Anthropic 主动推迟下一代模型：不是不能训，是先不敢训》",
    m:["抖音 / B站","行业解读","5 分钟"],
    body:"12 月风险更新里，Anthropic 把原定 11 月启动的新一代前沿基座训练推到 2027 年 1 月，至少延后六周，用来加强权重安全与对齐进展；不满意还会再延。讲清前沿实验室现在在权衡什么，以及这对普通创作者意味着什么。<b>钩子：能力不是无限的，成本也不是</b>。"},
